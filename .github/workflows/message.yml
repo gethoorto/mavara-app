@@ -1,0 +1,47 @@
+name: ارسال پیام به کاربران
+
+on:
+  workflow_dispatch:
+    inputs:
+      text_fa: {description: 'متن پیام به فارسی (کوتاه)', required: false}
+      title: {description: 'عنوان (اختیاری)', required: false}
+      link: {description: 'لینک دکمهٔ «باز کردن»، با https:// (اختیاری)', required: false}
+      days: {description: 'چند روز نشان داده شود؟', type: choice, options: ['1', '3', '7', '30'], default: '7'}
+      text_en: {description: 'متن انگلیسی (اختیاری)', required: false}
+      text_ru: {description: 'متن روسی (اختیاری)', required: false}
+      text_zh: {description: 'متن چینی (اختیاری)', required: false}
+      remove: {description: 'پیام فعلی را بردار (بدون پیام تازه)', type: boolean, default: false}
+
+permissions:
+  contents: write
+
+concurrency: feed
+
+jobs:
+  feed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: ساختن و امضای خبر
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEWS_KEY: ${{ secrets.NEWS_KEY }}
+          TEXT_FA: ${{ inputs.text_fa }}
+          TEXT_EN: ${{ inputs.text_en }}
+          TEXT_RU: ${{ inputs.text_ru }}
+          TEXT_ZH: ${{ inputs.text_zh }}
+          TITLE: ${{ inputs.title }}
+          LINK: ${{ inputs.link }}
+          DAYS: ${{ inputs.days }}
+          REMOVE: ${{ inputs.remove }}
+        run: python3 tools/feed.py message
+      - name: انتشار
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json
+          git commit -m "feed: message"
+          git push

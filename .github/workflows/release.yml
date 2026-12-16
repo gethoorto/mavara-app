@@ -1,0 +1,33 @@
+name: خبر نسخهٔ جدید
+
+on:
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: feed
+
+jobs:
+  feed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: ساختن و امضای خبر
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEWS_KEY: ${{ secrets.NEWS_KEY }}
+          KIND: release
+        run: python3 tools/feed.py release
+      - name: انتشار
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.json
+          git commit -m "feed: release"
+          git push
