@@ -1,6 +1,7 @@
 <p align="center"><img src="images/logo.png" width="180" alt="Mavara"></p>
 <h1 align="center">MAVARA</h1>
 <p align="center"><b>简单的 VPN 应用：添加服务器，按下按钮，即可连接</b></p>
+<p align="center"><a href="https://github.com/gethoorto/mavara-app">⭐ 喜欢 Mavara？点一颗星支持我们</a></p>
 
 <div align="center">
 
@@ -78,7 +79,5 @@ Mac 版本刚刚推出，目前只有“浏览器”模式，还没有“所有�
 - **意外断开后网络仍然关闭：** 打开 Mavara，点击不使用 VPN 打开网络的按钮，或重启电脑。
 - **仍未解决？** 请在本页面的 **Issues** 中留言。那里是公开的，请勿发布服务器地址或密码。
 
-## 许可证
-作者：Mahboub Hosseinzadeh，MAVARA 名称和标志的所有者。
-
-Mavara 基于自由软件构建，采用 GNU GPL 第 3 版许可证。许可证全文和作者名单见程序文件夹中的 `LICENSE.txt` 和 `NOTICE.txt`。如需源代码，请在 Issues 中提出。
+## 支持 Mavara
+如果 Mavara 对您有帮助，请点击本页顶部的 **Star ⭐**。完全免费，只需几秒，还能让更多人发现 Mavara。谢谢您 💜

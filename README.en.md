@@ -1,6 +1,7 @@
 <p align="center"><img src="images/logo.png" width="180" alt="Mavara"></p>
 <h1 align="center">MAVARA</h1>
 <p align="center"><b>A simple VPN app: add your server, press the button, connected</b></p>
+<p align="center"><a href="https://github.com/gethoorto/mavara-app">⭐ Do you like Mavara? Support it with a star</a></p>
 
 <div align="center">
 
@@ -78,7 +79,5 @@ The app tells you about a new version. On Windows press "Download and install": 
 - **The internet stays closed after a sudden drop:** open Mavara and press "Open the internet without VPN", or restart the computer.
 - **Still stuck?** Write in **Issues** on this page. Never post a server address or password there, it is public.
 
-## Licence
-Author: Mahboub Hosseinzadeh, who owns the name and logo MAVARA.
-
-Mavara is built on free software under the GNU GPL, version 3. The licence and the names of the authors are in `LICENSE.txt` and `NOTICE.txt` next to the program. To get the source code, ask in Issues.
+## Support Mavara
+If Mavara is useful to you, press **Star ⭐** at the top of this page. It is free, takes a few seconds and helps more people find Mavara. Thank you 💜
