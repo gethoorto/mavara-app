@@ -18,8 +18,8 @@
 | سیستم | فایل نصب |
 |---|---|
 | ویندوز ۱۰ و ۱۱ (۶۴ بیتی) | **[Mavara-Windows.exe](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-Windows.exe)** |
-| اوبونتو ۲۴٫۰۴ (۶۴ بیتی) | **[Mavara-Ubuntu-24.04.deb](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-Ubuntu-24.04.deb)** |
-| مک، macOS 11 به بالا (اینتل و اپل) | **[Mavara-macOS.dmg](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-macOS.dmg)** |
+| اوبونتو ۲۴٫۰۴ (۶۴ بیتی) | **[Mavara-Ubuntu-24.04.deb](https://github.com/gethoorto/mavara-app/releases/download/v1.1.6/Mavara-Ubuntu-24.04.deb)** |
+| مک، macOS 11 به بالا (اینتل و اپل) | **[Mavara-macOS.dmg](https://github.com/gethoorto/mavara-app/releases/download/v1.1.6/Mavara-macOS.dmg)** |
 
 ماوراء را فقط از همین صفحه بگیرید. برنامه رایگان است و سرور همراه ندارد؛ سرور یا لینک اشتراک خودتان را وارد می‌کنید.
 

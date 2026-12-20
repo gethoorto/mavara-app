@@ -16,8 +16,8 @@
 | Система | Установщик |
 |---|---|
 | Windows 10 и 11 (64-бит) | **[Mavara-Windows.exe](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-Windows.exe)** |
-| Ubuntu 24.04 (64-бит) | **[Mavara-Ubuntu-24.04.deb](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-Ubuntu-24.04.deb)** |
-| macOS 11 и новее (Intel и Apple silicon) | **[Mavara-macOS.dmg](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-macOS.dmg)** |
+| Ubuntu 24.04 (64-бит) | **[Mavara-Ubuntu-24.04.deb](https://github.com/gethoorto/mavara-app/releases/download/v1.1.6/Mavara-Ubuntu-24.04.deb)** |
+| macOS 11 и новее (Intel и Apple silicon) | **[Mavara-macOS.dmg](https://github.com/gethoorto/mavara-app/releases/download/v1.1.6/Mavara-macOS.dmg)** |
 
 Скачивайте Mavara только с этой страницы. Программа бесплатна и не содержит серверов: вы добавляете свой сервер или ссылку на подписку.
 

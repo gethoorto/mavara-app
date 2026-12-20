@@ -16,8 +16,8 @@
 | 系统 | 安装文件 |
 |---|---|
 | Windows 10 和 11（64 位） | **[Mavara-Windows.exe](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-Windows.exe)** |
-| Ubuntu 24.04（64 位） | **[Mavara-Ubuntu-24.04.deb](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-Ubuntu-24.04.deb)** |
-| macOS 11 或更高版本（Intel 和 Apple 芯片） | **[Mavara-macOS.dmg](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-macOS.dmg)** |
+| Ubuntu 24.04（64 位） | **[Mavara-Ubuntu-24.04.deb](https://github.com/gethoorto/mavara-app/releases/download/v1.1.6/Mavara-Ubuntu-24.04.deb)** |
+| macOS 11 或更高版本（Intel 和 Apple 芯片） | **[Mavara-macOS.dmg](https://github.com/gethoorto/mavara-app/releases/download/v1.1.6/Mavara-macOS.dmg)** |
 
 请只从本页面下载 Mavara。应用免费，不附带服务器：请添加您自己的服务器或订阅链接。
 

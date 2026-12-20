@@ -16,8 +16,8 @@
 | System | Installer |
 |---|---|
 | Windows 10 and 11 (64-bit) | **[Mavara-Windows.exe](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-Windows.exe)** |
-| Ubuntu 24.04 (64-bit) | **[Mavara-Ubuntu-24.04.deb](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-Ubuntu-24.04.deb)** |
-| macOS 11 or later (Intel and Apple silicon) | **[Mavara-macOS.dmg](https://github.com/gethoorto/mavara-app/releases/latest/download/Mavara-macOS.dmg)** |
+| Ubuntu 24.04 (64-bit) | **[Mavara-Ubuntu-24.04.deb](https://github.com/gethoorto/mavara-app/releases/download/v1.1.6/Mavara-Ubuntu-24.04.deb)** |
+| macOS 11 or later (Intel and Apple silicon) | **[Mavara-macOS.dmg](https://github.com/gethoorto/mavara-app/releases/download/v1.1.6/Mavara-macOS.dmg)** |
 
 Get Mavara only from this page. The app is free and comes without servers: you add your own server or subscription link.
 
