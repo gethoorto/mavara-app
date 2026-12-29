@@ -1,0 +1,43 @@
+name: آزمون نصب
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Draft release that holds the installer
+        required: true
+
+permissions:
+  contents: write # only this can read a draft
+
+jobs:
+  install:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Fetch the installer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          gh release download "$TAG" --pattern 'Mavara-Setup-*.exe' --dir setup
+          sha256sum setup/*
+      - name: Install, update, start, uninstall
+        shell: pwsh
+        run: ./tools/install-test.ps1 -Setup (Get-Item setup/*.exe).FullName -Out results
+      - name: Pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures-${{ matrix.os }}
+          path: results
+          if-no-files-found: ignore
+          retention-days: 3
