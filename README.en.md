@@ -56,7 +56,7 @@ Supported: VLESS (with Reality and XHTTP), VMess, Trojan, Shadowsocks, SOCKS, Hy
 | Switch | What it does |
 |---|---|
 | Browser | Sites in the browser go through the VPN. Enough for most people. |
-| All programs | Games and all other programs go through the VPN too. Windows asks for administrator rights. |
+| All programs | Games and all other programs go through the VPN too. On Windows it is on from the start. |
 | Sites without VPN | Iranian sites and banks open over the normal connection. |
 
 ## More
@@ -75,7 +75,7 @@ The app tells you about a new version. On Windows press "Download and install": 
 
 ## If something goes wrong
 - **The server does not answer:** try another server and set the clock of the computer correctly.
-- **"All programs" does not turn on:** run the app as administrator and close other VPNs.
+- **"All programs" does not turn on:** close other VPNs. If that does not help, install Mavara again; your servers stay.
 - **The internet stays closed after a sudden drop:** open Mavara and press "Open the internet without VPN", or restart the computer.
 - **Still stuck?** Write in **Issues** on this page. Never post a server address or password there, it is public.
 
