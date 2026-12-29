@@ -11,33 +11,43 @@ permissions:
   contents: write # only this can read a draft
 
 jobs:
-  install:
+  test:
     runs-on: ${{ matrix.os }}
+    name: ${{ matrix.part }} ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [windows-2022, windows-2025]
-    timeout-minutes: 25
+        part: [install, connect]
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Fetch the installer
+      - name: Fetch the installer and the test tools
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
         run: |
-          gh release download "$TAG" --pattern 'Mavara-Setup-*.exe' --dir setup
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern 'Mavara-Setup-*.exe' --dir setup
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern testtools.zip
+          7z x testtools.zip -otools > /dev/null
           sha256sum setup/*
-      - name: Install, update, start, uninstall
+      - name: Install, update, connect, uninstall
+        if: matrix.part == 'install'
         shell: pwsh
-        run: ./tools/install-test.ps1 -Setup (Get-Item setup/*.exe).FullName -Out results
+        run: ./tools/install.ps1 -Setup (Get-Item setup/*.exe).FullName -Out results
+      - name: Every kind of connection
+        if: matrix.part == 'connect'
+        shell: pwsh
+        run: |
+          Start-Process (Get-Item setup/*.exe).FullName -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          ./tools/run.ps1 -Package "$env:ProgramFiles\Mavara" -Tools tools -Out results
       - name: Pictures
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pictures-${{ matrix.os }}
-          path: results
+          name: pictures-${{ matrix.part }}-${{ matrix.os }}
+          path: |
+            results/*.png
+            results/results.md
           if-no-files-found: ignore
           retention-days: 3
