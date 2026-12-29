@@ -6,7 +6,7 @@ function Check($name, [bool]$ok) { Write-Host "$(if ($ok) { 'PASS' } else { 'FAI
 $dir = "$env:ProgramFiles\Mavara"; $data = "$env:LOCALAPPDATA\Mavara"; $old = "$env:LOCALAPPDATA\Programs\Mavara"
 $programs = [Environment]::GetFolderPath('CommonPrograms'); $desktop = [Environment]::GetFolderPath('CommonDesktopDirectory')
 $ownPrograms = [Environment]::GetFolderPath('Programs'); $ownDesktop = [Environment]::GetFolderPath('Desktop')
-$uninstall = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\*'; $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 $sid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
 $quiet = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
 function Mavaras { @(Get-CimInstance Win32_Process -Filter "Name='mavara.exe'" | Where-Object CommandLine -notmatch '-watch') }
@@ -45,7 +45,8 @@ Check 'the old settings are kept under another name' (Test-Path "$old\config-mov
 Check 'the old program is gone' (-not (Test-Path "$old\mavara.exe") -and -not (Test-Path "$old\addons") -and -not (Test-Path "$old\unins000.exe"))
 if (Test-Path $old) { Get-ChildItem $old | Format-Table Name }
 Check 'shortcuts are the new ones only' ((Test-Path "$programs\Mavara.lnk") -and (Test-Path "$desktop\Mavara.lnk") -and -not (Test-Path "$ownPrograms\Mavara.lnk") -and -not (Test-Path "$ownDesktop\Mavara.lnk") -and -not (Get-ChildItem $ownPrograms -Filter '*.lnk' | Where-Object Name -match 'ماوراء|Mavara'))
-Check 'listed in Apps once' (@(Get-ItemProperty "HKLM:\$uninstall", "HKCU:\$uninstall" -ErrorAction SilentlyContinue | Where-Object DisplayName -eq 'Mavara').Count -eq 1)
+$listed = @(foreach ($k in 'HKLM:\Software', 'HKLM:\Software\WOW6432Node', 'HKCU:\Software') { Get-ChildItem "$k\Microsoft\Windows\CurrentVersion\Uninstall" -ErrorAction SilentlyContinue | Where-Object { $_.GetValue('DisplayName') -like 'Mavara*' } })
+Check 'listed in Apps once' ($listed.Count -eq 1); $listed | ForEach-Object { "$($_.Name)  $($_.GetValue('DisplayName'))  $($_.GetValue('DisplayVersion'))" }
 Check 'start with Windows points at the new copy' ((Get-ItemProperty $run).mavara -like "*$dir\mavara.exe*")
 Check 'the start task is prepared' (HasTask)
 $open = (Get-Acl $dir).Access | Where-Object { $_.AccessControlType -eq 'Allow' -and $_.IdentityReference -match 'Users|Everyone|Authenticated' -and ($_.FileSystemRights.value__ -band 0x10116) }
